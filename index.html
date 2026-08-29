@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俏佳人app免费入口在线观看_在线涂色画板_亲子互动游戏</title>
+    <meta name="description" content="俏佳人app免费入口在线观看页面提供精美蝴蝶线稿在线涂色工具，涵盖多种蝴蝶品种与难度分级，支持智能配色推荐与作品一键分享。无需下载即时创作，亲子共绘模式让艺术启蒙更轻松，无论新手还是小画家都能找到属于自己的色彩灵感，快来创作吧！">
+    <meta name="keywords" content="俏佳人app免费入口在线观看,在线涂色,蝴蝶线稿,亲子涂色,涂色画板,儿童绘画,蝴蝶彩绘,智能配色">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <style>
+        /* ===== CSS 变量定义 ===== */
+        :root {
+            --primary: #7C6FF0;
+            --primary-dark: #5A4BD1;
+            --primary-light: #A99FF5;
+            --accent: #FF9E6D;
+            --bg-light: #F3F0FF;
+            --bg-white: #FFFFFF;
+            --bg-gray: #F8F7FC;
+            --text-dark: #2D3436;
+            --text-gray: #6B7280;
+            --text-light: #9CA3AF;
+            --radius-card: 24px;
+            --radius-pill: 70px;
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --transition: all 0.35s ease;
+            --container-width: 1200px;
+            --font-size-base: 16px;
+            --line-height-base: 1.85;
+        }
+        /* ===== 全局重置 ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-base);
+            color: var(--text-dark);
+            background: var(--bg-light);
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul,
+        ol {
+            list-style: none;
+        }
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== 滚动进度条 ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+        /* ===== 固定导航栏 ===== */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+        }
+        .nav-container {
+            max-width: var(--container-width);
+            height: 64px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(124, 111, 240, 0.3);
+        }
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+        .nav-menu a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+        /* ===== 首屏 Banner ===== */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #7C6FF0 0%, #9B8CF8 50%, #B8A9FF 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding-top: 64px;
+        }
+        .banner-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .light-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 158, 109, 0.5);
+            top: -50px;
+            left: 10%;
+            animation: floatLight 8s ease-in-out infinite alternate;
+        }
+        .light-2 {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.3);
+            bottom: 10px;
+            right: 15%;
+            animation: floatLight 6s ease-in-out infinite alternate-reverse;
+        }
+        .light-3 {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 206, 130, 0.4);
+            bottom: 20%;
+            left: 40%;
+            animation: floatLight 10s ease-in-out infinite alternate;
+        }
+        @keyframes floatLight {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-30px) scale(1.1);
+            }
+        }
+        .banner-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+        .banner-left {
+            flex: 1;
+            max-width: 600px;
+        }
+        .floating-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 8px 18px;
+            font-size: 14px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            margin-bottom: 24px;
+        }
+        .floating-tag svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--accent);
+        }
+        .banner h1 {
+            font-size: 2.6em;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.25;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+        .banner-desc {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 24px;
+            max-width: 480px;
+        }
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .tag-group span {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #fff;
+            border-radius: 30px;
+            padding: 6px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+        }
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: #fff;
+            color: var(--primary-dark);
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        /* 右侧显示器 */
+        .banner-right {
+            flex: 1;
+            max-width: 560px;
+            display: flex;
+            justify-content: center;
+        }
+        .monitor-window {
+            width: 100%;
+            max-width: 520px;
+            background: #1E1E28;
+            border-radius: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-2deg);
+            transition: transform 0.4s;
+        }
+        .monitor-window:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+        .monitor-header {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .monitor-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red {
+            background: #FF5F57;
+        }
+        .dot-yellow {
+            background: #FEBC2E;
+        }
+        .dot-green {
+            background: #28C840;
+        }
+        .monitor-address {
+            flex: 1;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            margin-left: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .monitor-body {
+            padding: 24px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .monitor-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            flex: 0 0 80px;
+        }
+        .monitor-app-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(124, 111, 240, 0.4);
+        }
+        .monitor-app-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: #fff;
+        }
+        .monitor-app-name {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .monitor-middle {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .ring-gauge {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        .ring-gauge svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .ring-gauge .bg-circle {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+        .ring-gauge .progress-circle {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 94;
+            animation: ringProgress 2s ease-out infinite alternate;
+        }
+        @keyframes ringProgress {
+            0% {
+                stroke-dashoffset: 140;
+            }
+            100% {
+                stroke-dashoffset: 60;
+            }
+        }
+        .ring-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+        }
+        .ring-center .num {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .ring-center .label {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+        .monitor-right {
+            flex: 0 0 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .monitor-data-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .monitor-data-item .label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .monitor-data-item .value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+        /* ===== 核心优势模块 ===== */
+        .section-advantage {
+            padding: 100px 0;
+            background: var(--bg-light);
+            position: relative;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-pill);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .advantage-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(124, 111, 240, 0.25);
+        }
+        .advantage-icon svg {
+            width: 34px;
+            height: 34px;
+            fill: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+        .advantage-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        /* ===== 精选视频模块 ===== */
+        .section-video {
+            padding: 100px 0;
+            background: var(--bg-white);
+        }
+        .section-video .section-header h2 {
+            color: var(--text-dark);
+        }
+        .section-video .section-header h2 .highlight {
+            color: var(--primary);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-thumbnail .cat-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+        .video-thumbnail .cat-tag svg {
+            width: 14px;
+            height: 14px;
+            fill: #fff;
+        }
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        .play-btn:hover {
+            transform: scale(1.12);
+        }
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary);
+            margin-left: 4px;
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            color: #fff;
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 14px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-meta svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-light);
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            background: #F0F0F4;
+            color: var(--text-gray);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        /* ===== 相关资讯模块 ===== */
+        .section-news {
+            padding: 100px 0;
+            background: var(--bg-gray);
+        }
+        .section-news .section-header h2 {
+            color: var(--text-dark);
+        }
+        .section-news .section-header .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 4px;
+            margin: 16px auto 0;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            grid-auto-rows: 1fr;
+            margin-top: 40px;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: var(--radius-card);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+            min-height: 48px;
+        }
+        .news-summary {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+        .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .news-link:hover {
+            color: var(--primary);
+        }
+        /* ===== FAQ 模块 ===== */
+        .section-faq {
+            padding: 100px 0;
+            background: var(--bg-white);
+        }
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            transition: background 0.3s;
+        }
+        .faq-question:hover {
+            background: rgba(124, 111, 240, 0.05);
+        }
+        .faq-question .faq-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(124, 111, 240, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .faq-question .faq-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary);
+        }
+        .faq-question .faq-toggle {
+            margin-left: auto;
+            transition: transform 0.3s;
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease, padding 0.3s ease;
+            line-height: 1.8;
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+        .faq-item.active .faq-answer {
+            padding: 0 24px 20px;
+            max-height: 500px;
+        }
+        .faq-answer ul {
+            padding-left: 20px;
+            list-style-type: disc;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .faq-answer li::marker {
+            color: var(--primary);
+        }
+        /* ===== 评论留言模块 ===== */
+        .section-comment {
+            padding: 100px 0;
+            background: var(--bg-gray);
+        }
+        .comment-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .comment-layout {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+            background: var(--bg-white);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+        }
+        .comment-form-wrap {
+            flex: 0 0 360px;
+        }
+        .comment-form-inner {
+            background: rgba(248, 247, 252, 0.8);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form-inner input,
+        .comment-form-inner textarea {
+            width: 100%;
+            border: 1px solid #E8E8EF;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            resize: none;
+        }
+        .comment-form-inner input:focus,
+        .comment-form-inner textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 111, 240, 0.15);
+        }
+        .comment-form-inner textarea {
+            min-height: 120px;
+        }
+        .comment-form-inner .submit-btn {
+            align-self: flex-start;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .comment-form-inner .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 111, 240, 0.35);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .comment-list {
+            max-height: 620px;
+            overflow-y: auto;
+            padding-right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: #D8D8E5;
+            border-radius: 3px;
+        }
+        .comment-card {
+            background: var(--bg-white);
+            border-radius: 18px;
+            padding: 18px 20px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .comment-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .comment-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            flex: 1;
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(124, 111, 240, 0.08);
+            color: var(--primary);
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .comment-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .comment-reply {
+            font-size: 13px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-reply:hover {
+            color: var(--primary);
+        }
+        .comment-like {
+            font-size: 13px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-scroll-tip {
+            text-align: center;
+            padding: 20px 0 10px;
+            font-size: 14px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        /* ===== 页脚 ===== */
+        .site-footer {
+            background: #23232E;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        .site-footer .footer-inner {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .site-footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: underline;
+        }
+        .site-footer .copyright {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 1024px) {
+            .banner-container {
+                flex-direction: column;
+                padding-top: 60px;
+                padding-bottom: 60px;
+                gap: 40px;
+            }
+            .banner {
+                height: auto;
+                min-height: 100vh;
+            }
+            .banner-right {
+                max-width: 100%;
+            }
+            .monitor-window {
+                max-width: 100%;
+            }
+            .advantages-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-layout {
+                flex-direction: column;
+                padding: 24px;
+            }
+            .comment-form-wrap {
+                flex: none;
+                width: 100%;
+            }
+        }
+        @media (max-width: 640px) {
+            .nav-menu {
+                gap: 12px;
+            }
+            .nav-menu a {
+                font-size: 13px;
+            }
+            .logo-text {
+                font-size: 17px;
+            }
+            .banner h1 {
+                font-size: 1.8em;
+            }
+            .advantages-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 1.6em;
+            }
+            .banner-container {
+                padding: 40px 20px;
+            }
+            .monitor-body {
+                flex-direction: row;
+                flex-wrap: wrap;
+                padding: 16px;
+            }
+            .comment-layout {
+                padding: 16px;
+            }
+            .nav-container {
+                padding: 0 16px;
+            }
+            .nav-menu {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .nav-menu {
+                display: none;
+            }
+            .logo-text {
+                font-size: 15px;
+            }
+            .banner-desc {
+                font-size: 14px;
+            }
+            .btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .btn-primary,
+            .btn-secondary {
+                text-align: center;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 滚动进度条 -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- ===== 固定导航栏 ===== -->
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8 6 4.5 8 2 10c2 3 6 5 10 5s8-2 10-5c-2.5-2-6-4-10-8zm0 12c-2 2-5 4-5 8 2-1 4-3 5-5v-3zm6 4c-2-2-4 0-5 3 2 1 4 0 5-3z"/></svg>
+                </div>
+                <span class="logo-text">蝶彩绘</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#banner">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">评论区</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ===== 首屏 Banner ===== -->
+    <section class="banner" id="banner">
+        <div class="banner-light light-1"></div>
+        <div class="banner-light light-2"></div>
+        <div class="banner-light light-3"></div>
+        <div class="banner-container">
+            <div class="banner-left">
+                <span class="floating-tag">
+                    <svg viewBox="0 0 16 16"><path d="M8 0l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+                    全新蝴蝶图库上线
+                </span>
+                <h1>俏佳人app免费入口在线观看 · 释放创意色彩</h1>
+                <p class="banner-desc">精选千款蝴蝶线稿，覆盖多物种多风格，智能配色推荐助力每一次涂色创作。亲子共绘模式让家长与孩子一起享受色彩艺术启蒙的快乐时光。</p>
+                <div class="tag-group">
+                    <span>儿童涂色</span>
+                    <span>亲子互动</span>
+                    <span>艺术启蒙</span>
+                    <span>解压放松</span>
+                    <span>在线创作</span>
+                </div>
+                <div class="btn-group">
+                    <a href="#" class="btn-primary">开始涂色</a>
+                    <a href="#" class="btn-secondary">浏览图库</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="monitor-window">
+                    <div class="monitor-header">
+                        <span class="monitor-dot dot-red"></span>
+                        <span class="monitor-dot dot-yellow"></span>
+                        <span class="monitor-dot dot-green"></span>
+                        <span class="monitor-address">app.diecaihui.com</span>
+                    </div>
+                    <div class="monitor-body">
+                        <div class="monitor-left">
+                            <div class="monitor-app-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 2C8 6 4.5 8 2 10c2 3 6 5 10 5s8-2 10-5c-2.5-2-6-4-10-8z"/></svg>
+                            </div>
+                            <span class="monitor-app-name">蝶彩绘</span>
+                        </div>
+                        <div class="monitor-middle">
+                            <div class="ring-gauge">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                                    <circle class="progress-circle" cx="60" cy="60" r="50"></circle>
+                                </svg>
+                                <div class="ring-center">
+                                    <div class="num">70%</div>
+                                    <div class="label">完成度</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="monitor-right">
+                            <div class="monitor-data-item">
+                                <span class="label">今日涂色</span>
+                                <span class="value">12,846</span>
+                            </div>
+                            <div class="monitor-data-item">
+                                <span class="label">累计作品</span>
+                                <span class="value">88,921</span>
+                            </div>
+                            <div class="monitor-data-item">
+                                <span class="label">活跃用户</span>
+                                <span class="value">3,542</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 核心优势模块 ===== -->
+    <section class="section-advantage" id="section-advantage">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择俏佳人app免费入口在线观看？</h2>
+                <p>六大核心优势，打造极致的涂色创作体验</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M4 16l6-6-6-6V0l12 10-12 10zM16 16l-2-2 2-2 6 6-6 6-2-2z"/></svg>
+                    </div>
+                    <h3>海量蝴蝶线稿</h3>
+                    <p>收录全球1000+蝴蝶物种线稿，覆盖花园常见种、珍稀热带种，每日上新精选模板。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm3 8h-6v2h6v-2zm0 4h-6v2h6v-2z"/></svg>
+                    </div>
+                    <h3>智能配色推荐</h3>
+                    <p>基于色彩学理论，AI自动匹配和谐配色方案，启发创作灵感，告别选择困难。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M18 16.1V8c0-3.3-2.7-6-6-6S6 4.7 6 8v8.1C4.8 17.3 4 19 4 21h16c0-2-.8-3.7-2-4.9zM14 3.6c.6.2 1 .8 1 1.4h-1V3.6z"/></svg>
+                    </div>
+                    <h3>一键分享作品</h3>
+                    <p>涂色完成自动生成精致作品卡片，一键分享至社交平台，记录每一次创作成就感。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4 14h-3v-6h-2v6H8v-8h8v8z"/></svg>
+                    </div>
+                    <h3>离线涂色支持</h3>
+                    <p>离线缓存核心图库，通勤路上无网络也能自由创作，作品自动保存。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8 6 4.5 8 2 10c2 3 6 5 10 5s8-2 10-5c-2.5-2-6-4-10-8zm0 12c-2 2-5 4-5 8 2-1 4-3 5-5v-3zm6 4c-2-2-4 0-5 3 2 1 4 0 5-3z"/></svg>
+                    </div>
+                    <h3>亲子共绘模式</h3>
+                    <p>双人互动涂色，家长与孩子分屏协作，共享艺术时光，培养亲子默契。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 14l-4-4 1.5-1.5L10 13l6-6 1.5 1.5L10 16z"/></svg>
+                    </div>
+                    <h3>多端同步保存</h3>
+                    <p>作品自动同步至云端，手机、平板、电脑无缝衔接创作进度，永不丢失。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 精选视频模块 ===== -->
+    <section class="section-video" id="section-video">
+        <div class="container">
+            <div class="section-header">
+                <h2>精选 <span class="highlight">视频教程</span></h2>
+                <p>手把手教你画出惊艳的俏佳人app免费入口在线观看作品</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);">
+                        <span class="cat-tag">
+                            <svg viewBox="0 0 16 16"><path d="M8 1L4 5H1v10h14V5h-3L8 1zm-2 9l3 2 4-3-1-1-3 2-2-1-1 1z"/></svg>
+                            入门教程
+                        </span>
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="video-duration">12:35</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">俏佳人app免费入口在线观看入门基础教程</h3>
+                        <p class="video-desc">从挑选工具到基础涂色技巧，零基础也能快速上手，轻松画出第一只美丽蝴蝶。</p>
+                        <div class="video-meta">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-6-8c1.5 1.5 3.5 2 6 2v-3l6 5-6 5v-3c-3.5 0-6-1.5-6-6z"/></svg>2.4万</span>
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9c-1-2.5 0-5 2.5-6.5C8 4.5 10.5 5 12 7c1.5-2 4-2.5 6.5-1.5C21 7 22 9.5 21 12c-2 4.5-9 9-9 9z"/></svg>1568</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">新手必看</span>
+                            <span class="tag">基础技巧</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);">
+                        <span class="cat-tag">
+                            <svg viewBox="0 0 16 16"><path d="M8 1L4 5H1v10h14V5h-3L8 1zm-2 9l3 2 4-3-1-1-3 2-2-1-1 1z"/></svg>
+                            配色技巧
+                        </span>
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="video-duration">18:20</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">蝴蝶色彩搭配进阶技巧</h3>
+                        <p class="video-desc">深入学习色彩对比与冷暖调和，让你的蝴蝶翅膀散发梦幻般的光泽与层次感。</p>
+                        <div class="video-meta">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-6-8c1.5 1.5 3.5 2 6 2v-3l6 5-6 5v-3c-3.5 0-6-1.5-6-6z"/></svg>1.8万</span>
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9c-1-2.5 0-5 2.5-6.5C8 4.5 10.5 5 12 7c1.5-2 4-2.5 6.5-1.5C21 7 22 9.5 21 12c-2 4.5-9 9-9 9z"/></svg>982</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">进阶</span>
+                            <span class="tag">配色灵感</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);">
+                        <span class="cat-tag">
+                            <svg viewBox="0 0 16 16"><path d="M8 1L4 5H1v10h14V5h-3L8 1zm-2 9l3 2 4-3-1-1-3 2-2-1-1 1z"/></svg>
+                            亲子专区
+                        </span>
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="video-duration">22:48</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">亲子俏佳人app免费入口在线观看挑战赛</h3>
+                        <p class="video-desc">家长与孩子合作完成一只大型俏佳人app免费入口在线观看，分享温馨的互动过程与创意玩法。</p>
+                        <div class="video-meta">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-6-8c1.5 1.5 3.5 2 6 2v-3l6 5-6 5v-3c-3.5 0-6-1.5-6-6z"/></svg>3.2万</span>
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9c-1-2.5 0-5 2.5-6.5C8 4.5 10.5 5 12 7c1.5-2 4-2.5 6.5-1.5C21 7 22 9.5 21 12c-2 4.5-9 9-9 9z"/></svg>2113</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">亲子</span>
+                            <span class="tag">互动</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);">
+                        <span class="cat-tag">
+                            <svg viewBox="0 0 16 16"><path d="M8 1L4 5H1v10h14V5h-3L8 1zm-2 9l3 2 4-3-1-1-3 2-2-1-1 1z"/></svg>
+                            线稿教程
+                        </span>
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="video-duration">15:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">蝴蝶线稿绘制全过程</h3>
+                        <p class="video-desc">从铅笔勾勒到墨线定稿，完整展示一只写实蝴蝶线稿的专业绘制流程。</p>
+                        <div class="video-meta">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-6-8c1.5 1.5 3.5 2 6 2v-3l6 5-6 5v-3c-3.5 0-6-1.5-6-6z"/></svg>1.1万</span>
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9c-1-2.5 0-5 2.5-6.5C8 4.5 10.5 5 12 7c1.5-2 4-2.5 6.5-1.5C21 7 22 9.5 21 12c-2 4.5-9 9-9 9z"/></svg>745</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">线稿</span>
+                            <span class="tag">原画</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #FA709A 0%, #FEE140 100%);">
+                        <span class="cat-tag">
+                            <svg viewBox="0 0 16 16"><path d="M8 1L4 5H1v10h14V5h-3L8 1zm-2 9l3 2 4-3-1-1-3 2-2-1-1 1z"/></svg>
+                            大师示范
+                        </span>
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="video-duration">25:55</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">插画师俏佳人app免费入口在线观看示范</h3>
+                        <p class="video-desc">国内知名插画师现场示范俏佳人app免费入口在线观看，分享专业绘画思维与色彩渲染诀窍。</p>
+                        <div class="video-meta">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-6-8c1.5 1.5 3.5 2 6 2v-3l6 5-6 5v-3c-3.5 0-6-1.5-6-6z"/></svg>2.7万</span>
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9c-1-2.5 0-5 2.5-6.5C8 4.5 10.5 5 12 7c1.5-2 4-2.5 6.5-1.5C21 7 22 9.5 21 12c-2 4.5-9 9-9 9z"/></svg>2010</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">大师课</span>
+                            <span class="tag">专业</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background: linear-gradient(135deg, #A18CD1 0%, #FBC2EB 100%);">
+                        <span class="cat-tag">
+                            <svg viewBox="0 0 16 16"><path d="M8 1L4 5H1v10h14V5h-3L8 1zm-2 9l3 2 4-3-1-1-3 2-2-1-1 1z"/></svg>
+                            音乐治愈
+                        </span>
+                        <div class="play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="video-duration">30:18</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">治愈系俏佳人app免费入口在线观看音乐集</h3>
+                        <p class="video-desc">搭配舒缓轻音乐进行俏佳人app免费入口在线观看，享受沉浸式创作带来的平静与治愈体验。</p>
+                        <div class="video-meta">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8zm-6-8c1.5 1.5 3.5 2 6 2v-3l6 5-6 5v-3c-3.5 0-6-1.5-6-6z"/></svg>1.5万</span>
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9c-1-2.5 0-5 2.5-6.5C8 4.5 10.5 5 12 7c1.5-2 4-2.5 6.5-1.5C21 7 22 9.5 21 12c-2 4.5-9 9-9 9z"/></svg>1287</span>
+                        </div>
+                        <div class="video-tags">
+                            <span class="tag-video">治愈</span>
+                            <span class="tag">音乐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 相关资讯模块 ===== -->
+    <section class="section-news" id="section-news">
+        <div class="container">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p>探索俏佳人app免费入口在线观看的最新资讯与创作灵感</p>
+                <div class="divider"></div>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-date">2026-07-15</div>
+                    <h3 class="news-title">2026年俏佳人app免费入口在线观看十大热门模板揭晓</h3>
+                    <p class="news-summary">结合用户数据与社区热度，盘点年度最受欢迎的俏佳人app免费入口在线观看模板，包括梦幻闪蝶、凤蝶等爆款。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-07-12</div>
+                    <h3 class="news-title">俏佳人app免费入口在线观看如何提升儿童专注力</h3>
+                    <p class="news-summary">研究表明，涂色活动能有效帮助儿童提升专注度与手眼协调能力，蝴蝶图案尤其实用。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-07-08</div>
+                    <h3 class="news-title">数码涂色与纸质涂色的体验对比</h3>
+                    <p class="news-summary">从便携性、色彩丰富度、触感等多角度对比两种涂色方式的优劣，帮你做出选择。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-07-03</div>
+                    <h3 class="news-title">蝴蝶色彩学：自然与艺术的完美融合</h3>
+                    <p class="news-summary">带你走进蝴蝶翅膀的色彩世界，了解自然界配色对艺术创作产生的深远影响。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-06-28</div>
+                    <h3 class="news-title">新手俏佳人app免费入口在线观看的五大误区与修正</h3>
+                    <p class="news-summary">从线稿处理、用色习惯到涂色顺序，梳理新手最容易踩坑的细节并给出专业建议。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+                <article class="news-card">
+                    <div class="news-date">2026-06-22</div>
+                    <h3 class="news-title">俏佳人app免费入口在线观看社区月度优秀作品展</h3>
+                    <p class="news-summary">展示社区6月投稿的最美俏佳人app免费入口在线观看作品，每一幅都带来不一样的视觉震撼与灵感。</p>
+                    <a href="#" class="news-link">查看详情 →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 常见问题 FAQ ===== -->
+    <section class="section-faq" id="section-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>常见问题</h2>
+                <p>关于俏佳人app免费入口在线观看与蝴蝶影视文化的深度解析</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <button class="faq-question">
+                        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 4.5 8 2 10c2 3 6 5 10 5s8-2 10-5c-2.5-2-6-4-10-8zm0 12c-2 2-5 4-5 8 2-1 4-3 5-5v-3zm6 4c-2-2-4 0-5 3 2 1 4 0 5-3z"/></svg></span>
+                        《蝴蝶梦》中蝴蝶意象的象征意义是什么？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>蝴蝶象征女主角从平凡到自信的蜕变成长，是电影核心角色弧光的视觉化呈现。</li>
+                            <li>蝴蝶影射丽贝卡的魅影始终笼罩曼德利庄园，如同挥之不去的记忆与阴影。</li>
+                            <li>蝴蝶短暂的生命暗示丽贝卡的早逝，以及美丽背后的悲剧与脆弱。</li>
+                            <li>蝴蝶装饰物贯穿影片各个场景，构成极具辨识度的视觉隐喻体系。</li>
+                            <li>结尾蝴蝶放飞场景象征主角终于摆脱过去，拥抱解脱与新生。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M4 16l6-6-6-6V0l12 10-12 10zM16 16l-2-2 2-2 6 6-6 6-2-2z"/></svg></span>
+                        纪录片《蝴蝶的迁徙》由哪个制作团队完成？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>该纪录片由BBC自然历史部权威制作，代表了自然纪录片的顶级水准。</li>
+                            <li>制作团队耗时三年、横跨北美大陆完成全程拍摄，素材量超过200小时。</li>
+                            <li>全程使用4K超高清微距摄影机，捕捉蝴蝶翅膀鳞片的微观质感和色彩。</li>
+                            <li>完整记录了帝王蝶跨越数千公里的惊人迁徙路径与中途停歇生态行为。</li>
+                            <li>由传奇自然学家大卫·爱登堡爵士担任旁白配音，解说精准而富有感染力。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8 6 4.5 8 2 10c2 3 6 5 10 5s8-2 10-5c-2.5-2-6-4-10-8z"/></svg></span>
+                        吉卜力动画中蝴蝶角色是如何设计的？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>配色参考了真实蝴蝶的鳞片显微结构，确保色彩层次丰富且自然。</li>
+                            <li>动画师手绘了上千张蝴蝶动作草稿，细致表现翅膀振动的每帧动态。</li>
+                            <li>使用透明叠加层技术表现翅膀半透明质感，营造梦幻轻盈的视觉效果。</li>
+                            <li>运动轨迹参考高速摄影素材，使蝴蝶飞行曲线真实而富有美感。</li>
+                            <li>背景中的蝴蝶常作为季节更替和场景氛围的视觉暗示元素出现。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M18 16.1V8c0-3.3-2.7-6-6-6S6 4.7 6 8v8.1C4.8 17.3 4 19 4 21h16c0-2-.8-3.7-2-4.9zM14 3.6c.6.2 1 .8 1 1.4h-1V3.6z"/></svg></span>
+                        《阿凡达》中的蝴蝶特效采用了哪些技术？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>使用大规模粒子系统生成数百只蝴蝶，实现群体环绕飞行的壮观场面。</li>
+                            <li>结合动作捕捉技术驱动蝴蝶翅膀运动，赋予虚拟生物真实的物理动态。</li>
+                            <li>采用实时体积光渲染技术，让蝴蝶翅膀在光照下呈现通透的彩色光谱。</li>
+                            <li>蝴蝶飞行路径由AI智能算法模拟，根据场景空间自动规划自然轨迹。</li>
+                            <li>特效团队参考大量真实蝴蝶飞行物理数据，确保动作符合生物学规律。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/></svg></span>
+                        蝴蝶在影视中常见的象征意义有哪些？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>蝴蝶常被用来象征自由与灵魂，轻盈的飞行姿态暗示挣脱束缚的精神。</li>
+                            <li>从毛毛虫到蝴蝶的蜕变过程，是影视中人物成长与重生的经典隐喻。</li>
+                            <li>在爱情场景中，蝴蝶是浪漫氛围的点缀，象征两颗心的相遇与翩跹。</li>
+                            <li>蝴蝶短暂的生命周期常被用来象征美好事物的易逝与珍贵。</li>
+                            <li>在自然题材影视中，蝴蝶作为生态指示物种，传递生物多样性的重要信号。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-2-1-8 4-8-4-2 1z"/></svg></span>
+                        影视中的蝴蝶美学如何应用到涂色创作？
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <ul>
+                            <li>学习电影中的光影渐变技法，将高光与阴影过渡应用到蝴蝶翅膀涂色。</li>
+                            <li>借鉴影视美术的色彩平衡原则，让蝴蝶配色更具视觉冲击与和谐度。</li>
+                            <li>用俏佳人app免费入口在线观看复刻经典影视名场面，比如《阿凡达》中的发光蝴蝶群飞画面。</li>
+                            <li>将电影中蝴蝶道具的纹样变形为线稿，创作影视联名风格涂色模板。</li>
+                            <li>从影视场景中提取完整配色方案，为俏佳人app免费入口在线观看提供专业级色彩灵感来源。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 评论留言模块 ===== -->
+    <section class="section-comment" id="section-comment">
+        <div class="comment-container">
+            <div class="section-header">
+                <h2>用户留言</h2>
+                <p>来自俏佳人app免费入口在线观看爱好者们的真实声音</p>
+                <div class="divider" style="width:60px;height:4px;background:var(--primary);border-radius:4px;margin:16px auto 0;"></div>
+            </div>
+            <div class="comment-layout">
+                <!-- 左侧表单 -->
+                <div class="comment-form-wrap">
+                    <div class="comment-form-inner">
+                        <input type="text" placeholder="你的昵称" maxlength="20">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                        <button class="submit-btn">
+                            <svg viewBox="0 0 16 16" style="width:14px;height:14px;fill:#fff;"><path d="M8 0l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>
+                            发布留言
+                        </button>
+                    </div>
+                </div>
+                <!-- 右侧评论列表 -->
+                <div class="comment-list-wrap">
+                    <div class="comment-list" id="commentList"></div>
+                    <div class="comment-scroll-tip">
+                        <span>向下滑动查看更多留言</span>
+                        <svg viewBox="0 0 16 16" style="width:14px;height:14px;fill:var(--text-light);"><path d="M8 12L4 8l1.5-1.5L8 9l2.5-2.5L12 8z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== 页脚 ===== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>© 2026 蝶彩绘 · 俏佳人app免费入口在线观看</p>
+            <p>本站所有内容仅供个人学习与娱乐使用，如有版权问题请联系我们处理。</p>
+            <p><a href="#">隐私政策</a> · <a href="#">服务条款</a> · <a href="#">联系我们</a></p>
+            <p class="copyright">冀ICP备2026000000号-1</p>
+        </div>
+    </footer>
+    <!-- ===== JS逻辑 ===== -->
+    <script>
+        // 滚动进度条
+        const scrollProgress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            scrollProgress.style.width = progress + '%';
+        });
+        // FAQ手风琴
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(function(item) {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(function(i) {
+                    i.classList.remove('active');
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        // 评论数据
+        const commentsData = [
+            { name: '追蝶少年', time: '2026-07-18 14:32', tag: '热门', text: '涂了一只孔雀蝶，配色美哭了！', likes: 356, replies: 12 },
+            { name: '紫色蝶翼', time: '2026-07-18 13:05', tag: '好评', text: '儿子第一次涂蝴蝶，专注了半小时，太让我惊喜了。', likes: 182, replies: 8 },
+            { name: '清风徐来', time: '2026-07-18 11:40', tag: '催更', text: '蝴蝶种类更新好快，上周才说要更多珍稀品种，这就来了！', likes: 64, replies: 3 },
+            { name: '涂色小达人', time: '2026-07-18 10:12', tag: '观点', text: '渐变填充功能什么时候上线呢？想要更细腻的过渡效果。', likes: 98, replies: 15 },
+            { name: '蝶舞飞扬', time: '2026-07-18 09:27', tag: '好评', text: '离线模式太实用了，地铁上也能涂，通勤时间不再无聊。', likes: 410, replies: 22 },
+            { name: '色彩控', time: '2026-07-17 23:48', tag: '热议', text: '希望增加蝴蝶翅膀的纹理细节，现在的模板有点平滑。', likes: 75, replies: 9 },
+            { name: '森林里的鹿', time: '2026-07-17 22:15', tag: '好评', text: '安利给闺蜜了，她也很喜欢，一起涂蝴蝶超开心。', likes: 128, replies: 5 },
+            { name: '晴天小筑', time: '2026-07-17 20:39', tag: '热门', text: '智能配色真是手残党的福音，随便点都很好看。', likes: 253, replies: 18 },
+            { name: '北岛与鲸', time: '2026-07-17 19:02', tag: '观点', text: '俏佳人app免费入口在线观看比翻翻乐好玩多了，每天玩一会儿心情都变好。', likes: 89, replies: 4 },
+            { name: '蜜糖罐子', time: '2026-07-17 17:44', tag: '好评', text: '涂完可以导出高清图，用来做手机壁纸太美了。', likes: 302, replies: 16 },
+            { name: '晚风轻拂', time: '2026-07-17 16:20', tag: '好评', text: '加载速度快了很多，体验提升明显，赞一个！', likes: 67, replies: 2 },
+            { name: '樱桃小丸子', time: '2026-07-17 14:55', tag: '催更', text: '女儿说蝴蝶像真的在飞，希望出更多动态蝴蝶主题。', likes: 94, replies: 7 },
+            { name: '拿铁加冰', time: '2026-07-17 13:10', tag: '讨论', text: '求加更多细线条蝴蝶线稿，喜欢精致风格。', likes: 45, replies: 6 },
+            { name: '柠檬不酸', time: '2026-07-17 11:36', tag: '好评', text: '每天打卡涂一只蝴蝶，解压神器，已经坚持21天了。', likes: 478, replies: 31 },
+            { name: '薄荷微凉', time: '2026-07-17 10:08', tag: '热议', text: '这个月的蝴蝶更新都好漂亮，尤其喜欢那只月神蝶。', likes: 156, replies: 10 },
+            { name: '旧梦难醒', time: '2026-07-17 08:33', tag: '观点', text: '建议增加涂色回放功能，想看看自己涂色的过程。', likes: 88, replies: 12 },
+            { name: '阿狸的尾巴', time: '2026-07-16 23:20', tag: '好评', text: '亲子共绘模式很温馨，和孩子一起涂才是周末的正确打开方式。', likes: 340, replies: 25 },
+            { name: '海盐芝士', time: '2026-07-16 21:47', tag: '热门', text: '蝴蝶翅膀的对称设计好方便，只需涂一半就自动补齐。', likes: 195, replies: 14 },
+            { name: '短发女孩', time: '2026-07-16 19:28', tag: '热门', text: '色彩搭配推荐很中肯，跟着学学到了很多色彩知识。', likes: 102, replies: 5 },
+            { name: '林深时见鹿', time: '2026-07-16 17:53', tag: '热议', text: '为什么我涂的蝴蝶总是歪的哈哈，需要更多练习。', likes: 76, replies: 8 },
+            { name: '星河滚烫', time: '2026-07-16 16:12', tag: '观点', text: '多点写实风格的蝴蝶就好了，想涂出像标本那样逼真的。', likes: 52, replies: 6 },
+            { name: '追风少年', time: '2026-07-16 14:38', tag: '好评', text: '用平板触屏笔涂色特别顺滑，比鼠标体验好太多。', likes: 221, replies: 11 },
+            { name: '安静角落', time: '2026-07-16 12:50', tag: '讨论', text: '蝴蝶素材真的很丰富，感觉可以涂一整年不重样。', likes: 134, replies: 7 },
+            { name: '南巷旧人', time: '2026-07-16 10:22', tag: '催更', text: '期待更多关于蝴蝶的小知识，涂色的同时涨知识。', likes: 87, replies: 4 },
+            { name: '云端漫步', time: '2026-07-16 08:55', tag: '热门', text: '涂色社区里的作品都好厉害，学到了很多技巧。', likes: 256, replies: 19 },
+            { name: '小鹿乱撞', time: '2026-07-15 23:11', tag: '好评', text: '我在这里涂了100多只蝴蝶了，满满的成就感！', likes: 432, replies: 28 },
+            { name: '平凡之路', time: '2026-07-15 21:33', tag: '好评', text: '界面很清爽，没有广告干扰，专注创作很舒服。', likes: 168, replies: 9 },
+            { name: '深海之蓝', time: '2026-07-15 19:45', tag: '观点', text: '俏佳人app免费入口在线观看比看图识色更有趣，能激发孩子的想象力。', likes: 92, replies: 5 },
+            { name: '橘子汽水', time: '2026-07-15 17:29', tag: '讨论', text: '希望支持多人实时协作涂色，和朋友一起画画。', likes: 145, replies: 13 },
+            { name: '月半小夜曲', time: '2026-07-15 15:38', tag: '好评', text: '每次更新都能带来惊喜，保持这个节奏下去！', likes: 103, replies: 6 },
+            { name: '青柠微甜', time: '2026-07-15 14:06', tag: '好评', text: '孩子能从涂色中学到很多，包括颜色认知和审美培养。', likes: 174, replies: 8 },
+            { name: '风雪夜归人', time: '2026-07-15 12:22', tag: '热门', text: '客服响应很快，反馈的问题当天就解决了，点赞。', likes: 68, replies: 3 },
+            { name: '麦田守望者', time: '2026-07-15 10:10', tag: '热议', text: '蝴蝶线稿的精美程度超出预期，每一笔都很用心。', likes: 287, replies: 15 },
+            { name: '醉里挑灯', time: '2026-07-15 08:47', tag: '好评', text: '最爱蓝闪蝶的涂色模板，涂出来效果太惊艳了！', likes: 392, replies: 21 },
+            { name: '风过留声', time: '2026-07-14 23:58', tag: '讨论', text: '手绘风蝴蝶模板什么时候加？期待这种风格。', likes: 54, replies: 7 },
+            { name: '夜空下的星', time: '2026-07-14 21:18', tag: '好评', text: '涂色导出设为壁纸，美滋滋，每天都在换不同蝴蝶。', likes: 208, replies: 12 },
+            { name: '暖阳下的猫', time: '2026-07-14 19:34', tag: '热议', text: '有点小bug，但整体不错，希望尽快修复偶发闪退。', likes: 61, replies: 9 },
+            { name: '城市旅人', time: '2026-07-14 17:26', tag: '观点', text: '建议增加蝴蝶相册功能，把涂完的作品整理成集。', likes: 77, replies: 4 },
+            { name: '糖果色的梦', time: '2026-07-14 15:40', tag: '好评', text: '亲子互动的好帮手，周末家庭活动有了新选择。', likes: 159, replies: 6 },
+            { name: '微光城市', time: '2026-07-14 13:54', tag: '好评', text: '色彩渐变的过度自然多了，比早期版本进步明显。', likes: 84, replies: 3 },
+            { name: '四月是你的谎', time: '2026-07-14 11:21', tag: '热门', text: '凤凰蝶的模板超惊艳，涂的时候有种凤凰涅槃的感觉。', likes: 366, replies: 27 },
+            { name: '山有木兮', time: '2026-07-14 09:46', tag: '讨论', text: '如果能有俏佳人app免费入口在线观看教程视频就好了，像那种分步骤的。', likes: 99, replies: 11 },
+            { name: '清风挽发', time: '2026-07-14 08:12', tag: '好评', text: '用俏佳人app免费入口在线观看锻炼耐心，有效果，每天专注一小时。', likes: 123, replies: 5 },
+            { name: '灯花微凉', time: '2026-07-13 23:39', tag: '热议', text: '希望增加更多暗黑系蝴蝶模板，喜欢那种酷酷的风格。', likes: 71, replies: 8 },
+            { name: '烟雨江南', time: '2026-07-13 21:20', tag: '好评', text: '给美术老师推荐了这款工具，她反馈很适合课堂用。', likes: 201, replies: 16 },
+            { name: '眠于故里', time: '2026-07-13 19:03', tag: '观点', text: '涂色过程中学到不少配色知识，比单纯玩更有价值。', likes: 113, replies: 7 },
+            { name: '旧城玫瑰', time: '2026-07-13 17:17', tag: '讨论', text: '蝴蝶的触角部分能放大涂就好了，小细节处理起来有点难。', likes: 48, replies: 6 },
+            { name: '山河故人', time: '2026-07-13 15:52', tag: '好评', text: '每只蝴蝶涂完都是一个故事，忍不住想分享出去。', likes: 189, replies: 10 },
+            { name: '云端之上', time: '2026-07-13 14:09', tag: '好评', text: '背景音乐很治愈，开着音乐涂蝴蝶是一种享受。', likes: 262, replies: 14 },
+            { name: '冬日暖阳', time: '2026-07-13 12:28', tag: '催更', text: '希望一直更新下去，加油！期待更多蝴蝶品种！', likes: 188, replies: 9 }
+        ];
+        // 按时间降序排序
+        commentsData.sort(function(a, b) {
+            return new Date(b.time) - new Date(a.time);
+        });
+        // 生成评论并渲染
+        const commentList = document.getElementById('commentList');
+        const tagPool = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+        commentsData.forEach(function(item) {
+            const card = document.createElement('div');
+            card.className = 'comment-card';
+            const avatarChar = item.name.charAt(0);
+            card.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-avatar">${avatarChar}</div>
+                    <span class="comment-user">${item.name}</span>
+                    <span class="comment-time">${item.time}</span>
+                </div>
+                <div class="comment-tag">${item.tag}</div>
+                <p class="comment-text">${item.text}</p>
+                <div class="comment-footer">
+                    <span class="comment-reply">
+                        <svg viewBox="0 0 16 16" style="width:13px;height:13px;fill:currentColor;"><path d="M8 2C4.7 2 2 4.5 2 7.5c0 3 2.7 5.5 6 5.5.5 0 1-.1 1.5-.2L13 15v-3.2c1.2-1.1 2-2.7 2-4.3C15 4.5 12.3 2 8 2z"/></svg>
+                        回复
+                    </span>
+                    <span class="comment-like">
+                        <svg viewBox="0 0 16 16" style="width:13px;height:13px;fill:currentColor;"><path d="M8 14s-5-2.5-7-6C0 5.5 1.5 3 3.5 3c1.5 0 2.5.8 3 1.8C7 3.8 8 3 9.5 3 11.5 3 13 5.5 15 8c-2 3.5-7 6-7 6z"/></svg>
+                        ${item.likes}
+                    </span>
+                </div>
+            `;
+            commentList.appendChild(card);
+        });
+    </script>
+    <!-- ===== 结构化数据 SEO ===== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "《蝴蝶梦》中蝴蝶意象的象征意义是什么？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "蝴蝶象征女主角从平凡到自信的蜕变成长；影射丽贝卡的魅影笼罩曼德利庄园；蝴蝶短暂的生命暗示丽贝卡的早逝；蝴蝶装饰物贯穿影片场景构成视觉隐喻；蝴蝶放飞场景象征解脱与新生。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "纪录片《蝴蝶的迁徙》由哪个制作团队完成？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "该纪录片由BBC自然历史部制作，耗时3年横跨北美拍摄，全程使用4K微距摄影，记录帝王蝶完整迁徙路径，由大卫·爱登堡担任旁白。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "吉卜力动画中蝴蝶角色是如何设计的？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "配色参考真实蝴蝶鳞片结构，动画师手绘上千张动作草稿，使用透明叠加层表现翅膀质感，运动轨迹参考高速摄影素材，背景蝴蝶作为季节暗示元素。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《阿凡达》中的蝴蝶特效采用了哪些技术？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "使用粒子系统生成数百只蝴蝶，结合动作捕捉技术驱动翅膀，采用体积光渲染，飞行路径由AI算法模拟，特效团队参考真实蝴蝶飞行物理。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "蝴蝶在影视中常见的象征意义有哪些？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "蝴蝶象征自由与灵魂，是蜕变与重生的隐喻，在爱情场景中作为浪漫氛围元素，象征美好事物的珍稀与短暂，也是生态多样性的视觉符号。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "影视中的蝴蝶美学如何应用到涂色创作？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "学习电影光影渐变技法，借鉴影视美术色彩平衡，用俏佳人app免费入口在线观看复刻经典影视名场面，将电影蝴蝶纹样变形为线稿，从影视场景提取配色方案。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "俏佳人app免费入口在线观看精选视频教程合集",
+            "description": "涵盖俏佳人app免费入口在线观看入门、配色进阶、亲子挑战、线稿绘制、大师示范、治愈音乐集等系列视频教程。",
+            "thumbnailUrl": "https://www.diecaihui.com/images/video-banner.jpg",
+            "uploadDate": "2026-06-18T10:00:00+08:00",
+            "publisher": {
+                "@type": "Organization",
+                "name": "蝶彩绘"
+            },
+            "hasPart": [{
+                "@type": "VideoObject",
+                "name": "俏佳人app免费入口在线观看入门基础教程",
+                "description": "从工具选择到基础涂色技巧，零基础快速上手。",
+                "uploadDate": "2026-06-10",
+                "duration": "PT12M35S"
+            }, {
+                "@type": "VideoObject",
+                "name": "蝴蝶色彩搭配进阶技巧",
+                "description": "深入学习色彩对比与冷暖调和。",
+                "uploadDate": "2026-06-15",
+                "duration": "PT18M20S"
+            }, {
+                "@type": "VideoObject",
+                "name": "亲子俏佳人app免费入口在线观看挑战赛",
+                "description": "家长与孩子合作完成大型俏佳人app免费入口在线观看。",
+                "uploadDate": "2026-06-20",
+                "duration": "PT22M48S"
+            }, {
+                "@type": "VideoObject",
+                "name": "蝴蝶线稿绘制全过程",
+                "description": "从铅笔勾勒到墨线定稿的专业绘制流程。",
+                "uploadDate": "2026-06-25",
+                "duration": "PT15M10S"
+            }, {
+                "@type": "VideoObject",
+                "name": "插画师俏佳人app免费入口在线观看示范",
+                "description": "知名插画师分享专业绘画思维与色彩渲染诀窍。",
+                "uploadDate": "2026-07-01",
+                "duration": "PT25M55S"
+            }, {
+                "@type": "VideoObject",
+                "name": "治愈系俏佳人app免费入口在线观看音乐集",
+                "description": "搭配轻音乐享受沉浸式涂色创作体验。",
+                "uploadDate": "2026-07-08",
+                "duration": "PT30M18S"
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "俏佳人app免费入口在线观看相关资讯与创作灵感",
+            "datePublished": "2026-07-15T10:00:00+08:00",
+            "dateModified": "2026-07-18T08:00:00+08:00",
+            "author": {
+                "@type": "Organization",
+                "name": "蝶彩绘编辑部"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "蝶彩绘"
+            },
+            "articleSection": ["2026年俏佳人app免费入口在线观看十大热门模板", "俏佳人app免费入口在线观看与儿童专注力", "数码涂色与纸质涂色对比", "蝴蝶色彩学", "新手涂色误区", "月度优秀作品"],
+            "hasPart": [{
+                "@type": "BlogPosting",
+                "headline": "2026年俏佳人app免费入口在线观看十大热门模板揭晓",
+                "datePublished": "2026-07-15"
+            }, {
+                "@type": "BlogPosting",
+                "headline": "俏佳人app免费入口在线观看如何提升儿童专注力",
+                "datePublished": "2026-07-12"
+            }, {
+                "@type": "BlogPosting",
+                "headline": "数码涂色与纸质涂色的体验对比",
+                "datePublished": "2026-07-08"
+            }, {
+                "@type": "BlogPosting",
+                "headline": "蝴蝶色彩学：自然与艺术的完美融合",
+                "datePublished": "2026-07-03"
+            }, {
+                "@type": "BlogPosting",
+                "headline": "新手俏佳人app免费入口在线观看的五大误区与修正",
+                "datePublished": "2026-06-28"
+            }, {
+                "@type": "BlogPosting",
+                "headline": "俏佳人app免费入口在线观看社区月度优秀作品展",
+                "datePublished": "2026-06-22"
+            }]
+        }
+    </script>
+</body>
+</html>
